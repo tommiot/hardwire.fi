@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>Hardwire Oy | Tommi Otsavaara, Electronics Design Engineer</title>
 <meta name="description" content="Hardwire Oy is an independent electronics design consultancy in Vantaa, Finland, run by Tommi Otsavaara. High-speed digital PCB design, analog and mixed-signal circuits, prototypes and production support.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hardwire.fi/">
+<meta property="og:title" content="Hardwire Oy | Electronics design">
+<meta property="og:description" content="Independent electronics design consultancy in Vantaa, Finland. Circuit design, PCB layout, prototypes and production support.">
+<meta property="og:image" content="https://hardwire.fi/images/prototype-web.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0C0E'/%3E%3Ccircle cx='11' cy='19' r='4.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M14.5 15.5 20 10h6' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>
   // Set language before first paint: saved choice, else browser language
   (function () {
@@ -16,134 +23,185 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #EDEFEA;
-    --ink: #10303F;
-    --muted: #465F6B;
-    --line: #B6C2C0;
-    --panel: #123B4F;
-    --panel-ink: #DCE7E6;
-    --trace: #F2B33D;
-    --btn: #F0A81F;
-    --btn-ink: #10303F;
-    box-sizing: border-box;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0C1A22;
-      --ink: #E4ECEA;
-      --muted: #97ABB2;
-      --line: #27414D;
-      --panel: #07131A;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0C1A22;
-    --ink: #E4ECEA;
-    --muted: #97ABB2;
-    --line: #27414D;
-    --panel: #07131A;
+    --bg: #FFFFFF;
+    --ink: #0B0C0E;
+    --muted: #5C6168;
+    --line: #E4E5E8;
+    --accent: #0E7C96;
+    --accent-bright: #5CC8DE;
+    --on-dark-muted: #9BA1A9;
+    --on-dark-line: rgba(255, 255, 255, 0.16);
+    color-scheme: light;
   }
 
   html[lang="en"] .fi, html[lang="fi"] .en { display: none; }
 
-  html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
   *, *::before, *::after { box-sizing: border-box; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
-    font-size: 1.125rem;
+    font-family: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.0625rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
-  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:hover { text-decoration-thickness: 2px; }
-  :focus-visible { outline: 3px solid var(--btn); outline-offset: 3px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  img { display: block; max-width: 100%; height: auto; }
+  figure { margin: 0; }
+  p { margin: 0; }
 
-  h1, h2, .brand, .btn, nav a, label, .lang button {
-    font-family: "Archivo", "Arial Narrow", Arial, sans-serif;
+  .label, .lang button, .specs li, .svc .num, .facts, footer.site {
+    font-family: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
+  .label { display: flex; align-items: flex-start; gap: 0.6rem; color: var(--muted); margin: 0; line-height: 1.5; }
+  .label::before { content: ""; width: 7px; height: 7px; margin-top: calc(0.75em - 3.5px); border-radius: 50%; background: var(--accent); flex: none; }
 
   /* Header */
-  header.site { padding: 1.5rem 0; }
-  header.site .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; }
-  .brand { font-weight: 800; font-stretch: 125%; font-size: 1.35rem; text-decoration: none; letter-spacing: -0.01em; }
-  .head-right { display: flex; align-items: center; gap: 1.75rem; flex-wrap: wrap; }
-  nav { display: flex; gap: 1.5rem; }
-  nav a { font-weight: 600; font-size: 1rem; text-decoration: none; }
-  nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
-  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
-  .lang button {
-    font: inherit; font-size: 0.9rem; font-weight: 700;
-    background: transparent; color: var(--ink);
-    border: 0; padding: 0.3rem 0.7rem; cursor: pointer;
+  header.site {
+    position: sticky; top: 0; z-index: 10;
+    padding-top: env(safe-area-inset-top, 0px);
+    background: rgba(255, 255, 255, 0.86);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid var(--line);
   }
-  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  header.site .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; height: 4rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 650; font-size: 1.125rem; letter-spacing: -0.02em; text-decoration: none; }
+  .brand svg { width: 1.6rem; height: auto; }
+  .head-right { display: flex; align-items: center; gap: 2rem; }
+  nav { display: flex; gap: 1.75rem; }
+  nav a { font-size: 0.95rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+  nav a:hover { color: var(--ink); }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+  .lang button {
+    font-size: 0.72rem; font-weight: 500;
+    background: transparent; color: var(--muted);
+    border: 0; border-radius: 999px; padding: 0.3rem 0.65rem; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 
   /* Hero */
-  .hero { padding: 3rem 0 4.5rem; }
-  .hero .wrap { display: block; }
-  .hero h1 { max-width: 16ch; }
+  .hero { padding: 5rem 0 0; }
+  .hero-head { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 3rem; align-items: end; }
   h1 {
-    font-weight: 800;
-    font-stretch: 112%;
-    font-size: clamp(2.4rem, 5.2vw, 4.4rem);
-    line-height: 1.04;
-    letter-spacing: -0.015em;
-    margin: 0 0 1.5rem;
+    font-weight: 600;
+    font-size: clamp(2.5rem, 6.2vw, 4.75rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin: 1.5rem 0 0;
     text-wrap: balance;
     hyphens: manual;
-    overflow-wrap: break-word;
   }
-  .lede { max-width: 34rem; margin: 0 0 2rem; color: var(--muted); }
+  .lede { font-size: 1.125rem; line-height: 1.55; color: var(--muted); margin-bottom: 1.75rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .btn {
-    display: inline-block;
-    background: var(--btn);
-    color: var(--btn-ink);
-    font-weight: 700;
-    font-size: 1.05rem;
-    padding: 0.85rem 1.4rem;
-    border-radius: 4px;
-    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--ink); color: #fff;
+    font-weight: 500; font-size: 1rem; line-height: 1;
+    padding: 0.9rem 1.35rem; border-radius: 999px;
+    text-decoration: none; transition: background 0.15s, box-shadow 0.15s;
   }
-  .btn:hover { filter: brightness(1.06); text-decoration: none; }
+  .btn:hover { background: #2B2E33; }
+  .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+  .btn.ghost:hover { background: transparent; box-shadow: inset 0 0 0 1px var(--ink); }
+  .hero-photo { margin-top: 2.5rem; }
+  .hero-photo img { width: 100%; border-radius: 12px; }
+
+  .specs {
+    list-style: none; margin: 2.5rem 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+  }
+  .specs li { padding: 1.1rem 1rem 1.1rem 0; color: var(--ink); }
+  .specs li + li { padding-left: 1.25rem; border-left: 1px solid var(--line); }
 
   /* Sections */
-  section.block { border-top: 1px solid var(--line); padding: 4rem 0; }
+  section.block { border-top: 1px solid var(--line); padding: 6rem 0; }
   h2 {
-    font-weight: 800;
-    font-stretch: 108%;
-    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
-    margin: 0;
+    font-weight: 600;
+    font-size: clamp(1.9rem, 3.6vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    margin: 1.1rem 0 0;
+    text-wrap: balance;
   }
-  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 3rem; }
-  .split p { margin: 0 0 1.1rem; max-width: 40rem; }
-  .split p:last-child { margin-bottom: 0; }
 
+  .services { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 4.5rem; align-items: start; }
+  .svc { list-style: none; margin: 3rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .svc li { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+  /* Numbered with a counter: the English and Finnish lists have different item counts */
+  .svc { counter-reset: svc; }
+  .svc li { counter-increment: svc; }
+  .svc .num { color: var(--muted); padding-top: 0.4rem; }
+  .svc .num::before { content: counter(svc, decimal-leading-zero); }
+  .svc h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; margin: 0; }
+  .svc p { grid-column: 2; color: var(--muted); margin-top: 0.3rem; max-width: 34rem; }
+  .svc-photo { position: sticky; top: 6rem; }
+  .svc-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; }
 
+  .about { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 4.5rem; align-items: start; }
+  .role { color: var(--muted); margin-top: 0.75rem; }
+  .intro { font-size: clamp(1.3rem, 2.1vw, 1.65rem); font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; text-wrap: pretty; }
+  .about .body { color: var(--muted); margin-top: 1.5rem; max-width: 38rem; }
+
+  /* Contact */
+  .contact { background: var(--ink); color: #fff; padding: 6rem 0 0; }
+  .contact .label { color: var(--on-dark-muted); }
+  .contact .label::before { background: var(--accent-bright); }
+  .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4.5rem; align-items: end; padding-bottom: 6rem; }
+  .contact h2 { font-size: clamp(2.2rem, 4.6vw, 3.75rem); }
+  .contact .body { color: var(--on-dark-muted); margin-top: 1.5rem; max-width: 30rem; }
   address { font-style: normal; }
-  .split p.contact-name { font-family: "Archivo", "Arial Narrow", Arial, sans-serif; font-weight: 700; font-size: 1.15rem; margin-bottom: 0.25rem; }
-  .contact-mail { font-family: "Archivo", Arial, sans-serif; font-weight: 700; font-stretch: 110%; font-size: clamp(1.4rem, 3vw, 2.1rem); word-break: break-word; }
-  .facts { color: var(--muted); font-size: 1rem; margin-top: 1.5rem; }
+  .contact-name { font-weight: 500; color: var(--on-dark-muted); }
+  .contact-mail {
+    display: inline-block; margin-top: 0.35rem;
+    font-size: clamp(1.25rem, 2.7vw, 2.1rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.2;
+    text-decoration: underline; text-decoration-color: var(--accent-bright); text-decoration-thickness: 2px; text-underline-offset: 0.3em;
+    overflow-wrap: anywhere;
+  }
+  .contact-mail:hover { color: var(--accent-bright); }
+  .facts { color: var(--on-dark-muted); margin-top: 2rem; line-height: 1.9; }
 
-  footer.site { border-top: 1px solid var(--line); padding: 1.75rem 0 2.5rem; color: var(--muted); font-size: 0.95rem; }
+  footer.site { color: var(--on-dark-muted); border-top: 1px solid var(--on-dark-line); }
+  footer.site a { text-decoration: none; }
+  footer.site a:hover { color: #fff; }
+  footer.site .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; padding-top: 1.5rem; padding-bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px)); }
 
-  @media (max-width: 860px) {
-    .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
-    .split { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
-    section.block { padding: 3rem 0; }
+  @media (max-width: 900px) {
+    .hero { padding-top: 3.5rem; }
+    .hero-head, .services, .about, .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .contact-grid { gap: 3rem; }
+    section.block { padding: 4rem 0; }
+    .contact { padding-top: 4rem; }
+    .contact-grid { padding-bottom: 4rem; }
+    .svc { margin-top: 2rem; }
+    .svc-photo { position: static; }
+    .svc-photo img { aspect-ratio: 3 / 2; }
+    .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .specs li:nth-child(3) { padding-left: 0; border-left: 0; }
+    .specs li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding-left: 1.25rem; padding-right: 1.25rem; }
+    nav { display: none; }
+    .hero-photo img, .svc-photo img { border-radius: 8px; }
+    .svc li { grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: 0.5rem; }
+    .btn { padding: 0.9rem 1.2rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    * { transition: none !important; }
   }
 </style>
 </head>
@@ -151,7 +209,10 @@
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="#top">Hardwire Oy</a>
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 30 20" aria-hidden="true"><circle cx="7" cy="13" r="4.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10.5 9.5 16 4h11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Hardwire
+    </a>
     <div class="head-right">
       <nav aria-label="Main">
         <a href="#services"><span class="en">Services</span><span class="fi">Palvelut</span></a>
@@ -170,67 +231,147 @@
 
   <section class="hero">
     <div class="wrap">
-      <div>
-        <h1>
-          <span class="en">Electronics design for products that have to ship.</span>
-          <span class="fi">Elektroniikkasuunnittelua tuotteille, jotka on saatava markkinoille.</span>
-        </h1>
-        <p class="lede">
-          <span class="en">Hardwire is an independent electronics design consultancy in Vantaa, Finland. Available for complete product development or as part of a client's engineering team.</span>
-          <span class="fi">Hardwire on itsenäinen elektroniikkasuunnittelun konsulttiyritys Vantaalta. Käytettävissä kokonaisvaltaiseen tuotekehitykseen tai osaksi asiakkaan suunnittelutiimiä.</span>
-        </p>
-        <a class="btn" href="#contact"><span class="en">Get in touch</span><span class="fi">Ota yhteyttä</span></a>
+      <div class="hero-head">
+        <div>
+          <p class="label">
+            <span class="en">Electronics design consultancy · Vantaa, Finland</span>
+            <span class="fi">Elektroniikkasuunnittelu · Vantaa</span>
+          </p>
+          <h1>
+            <span class="en">Electronics design for products that have to ship.</span>
+            <span class="fi">Elektroniikka&shy;suunnittelua tuotteille, jotka on saatava markkinoille.</span>
+          </h1>
+        </div>
+        <div>
+          <p class="lede">
+            <span class="en">Hardwire is an independent electronics design consultancy in Vantaa, Finland. Available for complete product development or as part of a client's engineering team.</span>
+            <span class="fi">Hardwire on itsenäinen elektroniikkasuunnittelun konsulttiyritys Vantaalta. Käytettävissä kokonaisvaltaiseen tuotekehitykseen tai osaksi asiakkaan suunnittelutiimiä.</span>
+          </p>
+          <div class="actions">
+            <a class="btn" href="#contact"><span class="en">Get in touch</span><span class="fi">Ota yhteyttä</span></a>
+            <a class="btn ghost" href="#services"><span class="en">Services</span><span class="fi">Palvelut</span></a>
+          </div>
+        </div>
       </div>
 
+      <figure class="hero-photo">
+        <img src="images/prototype-web.jpg" width="2160" height="1440" fetchpriority="high"
+             alt="Bare circuit boards on a workbench beside a pedal enclosure, an oscilloscope probe and a screwdriver"
+             data-alt-en="Bare circuit boards on a workbench beside a pedal enclosure, an oscilloscope probe and a screwdriver"
+             data-alt-fi="Kalustamattomia piirilevyjä työpöydällä pedaalikotelon, oskilloskoopin mittapään ja ruuvitaltan vieressä">
+      </figure>
+
+      <ul class="specs">
+        <li>Altium Designer</li>
+        <li><span class="en">High-speed digital</span><span class="fi">Nopeat digitaalipiirit</span></li>
+        <li><span class="en">Analog &amp; mixed-signal</span><span class="fi">Analogia ja sekasignaali</span></li>
+        <li><span class="en">Prototype to production</span><span class="fi">Prototyypistä tuotantoon</span></li>
+      </ul>
     </div>
   </section>
 
   <section class="block" id="services">
-    <div class="wrap split">
-      <h2><span class="en">What I do</span><span class="fi">Palvelut</span></h2>
+    <div class="wrap services">
       <div>
-        <p>
-          <span class="en">I provide circuit design and PCB layout services using Altium Designer, from product brief to production-ready boards. My work covers analog, digital and mixed-signal designs, including complex high-speed multilayer boards. I also handle prototype assembly and debugging, arrange prototype manufacturing where required, and support the transition to mass production.</span>
-          <span class="fi">Tarjoan piirisuunnittelu- ja piirilevysuunnittelupalveluja Altium Designerilla tuotekuvauksesta tuotantovalmiisiin levyihin. Työhöni kuuluvat analogia-, digitaali- ja sekasignaalisuunnitelmat, myös monimutkaiset nopeat monikerrospiirilevyt. Hoidan myös prototyyppien kokoonpanon ja vianetsinnän, järjestän tarvittaessa prototyyppien valmistuksen ja tuen siirtymistä sarjatuotantoon.</span>
-        </p>
+        <p class="label"><span class="en">01 · Services</span><span class="fi">01 · Palvelut</span></p>
+        <h2>
+          <span class="en">From product brief to production-ready boards.</span>
+          <span class="fi">Tuote&shy;määrittelystä tuotanto&shy;valmiisiin piirilevyihin.</span>
+        </h2>
+        <ol class="svc">
+          <li class="en">
+            <span class="num"></span>
+            <h3>Circuit design</h3>
+            <p>Analog, digital and mixed-signal circuits, designed from your product brief.</p>
+          </li>
+          <li class="en">
+            <span class="num"></span>
+            <h3>PCB layout</h3>
+            <p>Production-ready layouts in Altium Designer, including complex high-speed multilayer boards.</p>
+          </li>
+          <li class="fi">
+            <span class="num"></span>
+            <h3>Elektroniikkasuunnittelu</h3>
+            <p>Analogia-, digitaali- ja sekasignaalielektroniikan suunnittelu Altium Designerilla tarpeidesi pohjalta, myös monimutkaiset nopeat monikerroslevyt.</p>
+          </li>
+          <li>
+            <span class="num"></span>
+            <h3><span class="en">Prototypes</span><span class="fi">Prototyypit</span></h3>
+            <p>
+              <span class="en">I can assemble or arrange production for prototypes. I can assist with bring-up and debugging together with software engineers.</span>
+              <span class="fi">Voin koota tai valmistuttaa kokonaan prototyypit, ja osallistun niiden testaamiseen yhdessä softainsinöörien kanssa.</span>
+            </p>
+          </li>
+          <li>
+            <span class="num"></span>
+            <h3><span class="en">Production support</span><span class="fi">Tuotannon tuki</span></h3>
+            <p>
+              <span class="en">Help taking the design from a working prototype into mass production.</span>
+              <span class="fi">Apua suunnitelman viemisessä toimivasta prototyypistä sarjatuotantoon.</span>
+            </p>
+          </li>
+        </ol>
       </div>
+      <figure class="svc-photo">
+        <img src="images/pcb-teal.jpg" width="1200" height="1800" loading="lazy" alt="">
+      </figure>
     </div>
   </section>
 
   <section class="block" id="about">
-    <div class="wrap split">
-      <h2><span class="en">About</span><span class="fi">Tietoa</span></h2>
+    <div class="wrap about">
       <div>
-        <p>
-          <span class="en">I am Tommi Otsavaara, an electronics design engineer and the founder of Hardwire Oy. I have worked at Darkglass Electronics, Marshall Amplification and Neural DSP Technologies, and co-founded Citadel Electronics. My work has focused on guitar pedals and amplifiers, with a particular strength in high-speed digital PCB design. I take on technically demanding projects, including work that requires new technologies or methods.</span>
-          <span class="fi">Olen Tommi Otsavaara, elektroniikkasuunnittelija ja Hardwire Oy:n perustaja. Olen työskennellyt yrityksissä Darkglass Electronics, Marshall Amplification ja Neural DSP Technologies, ja olen yksi Citadel Electronicsin perustajista. Työni on keskittynyt kitarapedaaleihin ja vahvistimiin, ja erityinen vahvuuteni on nopeiden digitaalisten piirilevyjen suunnittelu. Otan vastaan teknisesti vaativia projekteja, myös sellaisia, jotka edellyttävät uusia teknologioita tai menetelmiä.</span>
+        <p class="label"><span class="en">02 · About</span><span class="fi">02 · Tietoa</span></p>
+        <h2>Tommi Otsavaara</h2>
+        <p class="role">
+          <span class="en">Electronics design engineer, founder of Hardwire Oy</span>
+          <span class="fi">Elektroniikkasuunnittelija, Hardwire Oy:n perustaja</span>
+        </p>
+      </div>
+      <div>
+        <p class="intro">
+          <span class="en">I have worked at Darkglass Electronics, Marshall Amplification and Neural DSP Technologies, and I co-founded Citadel Electronics.</span>
+          <span class="fi">Työhistoriastani löytyy Darkglass Electronics, Marshall Amplification ja Neural DSP Technologies, ja olen yksi Citadel Electronicsin perustajista.</span>
+        </p>
+        <p class="body">
+          <span class="en">My background is in guitar pedals and amplifiers, and my particular strength is high-speed digital PCB design. I take on technically demanding projects, including ones that call for new technologies or methods.</span>
+          <span class="fi">Taustani on kitarapedaaleissa ja vahvistimissa, ja analogiaudion lisäksi olen erikoistunut DSP-ratkaisuihin. Otan mielelläni vastaan teknisesti haastavia projekteja, myös sellaisia, jotka edellyttävät uusia teknologioita tai menetelmiä.</span>
         </p>
       </div>
     </div>
   </section>
 
-  <section class="block" id="contact">
-    <div class="wrap split">
-      <h2><span class="en">Contact</span><span class="fi">Yhteys</span></h2>
+  <section class="contact" id="contact">
+    <ja analogiaudion lisäksi olen erikoistunut DSP-ratkaisuihin
       <div>
-        <p>
-          <span class="en">Tell me what you're building and when you need it. I'll reply with questions or a first idea of how to approach it.</span>
-          <span class="fi">Kerro, mitä olet rakentamassa ja milloin sitä tarvitaan. Vastaan kysymyksillä tai ensimmäisellä ehdotuksella siitä, miten asiaan voisi lähestyä.</span>
+        <p class="label"><span class="en">03 · Contact</span><span class="fi">03 · Yhteys</span></p>
+        <h2>
+          <span class="en">Tell me what you're building.</span>
+          <span class="fi">Kerro, mitä olet rakentamassa.</span>
+        </h2>
+        <p class="body">
+          <span class="en">Send a short description of the project and your schedule. I'll reply with questions or a first idea of how to approach it.</span>
+          <span class="fi">Lähetä lyhyt kuvaus projektista ja aikataulusta. Vastaan tarkentavilla kysymyksillä tai ensimmäisellä ehdotuksella siitä, miten asiaa voisi lähestyä.</span>
         </p>
-                <p class="contact-name">Tommi Otsavaara, Hardwire Oy</p>
-        <p><a class="contact-mail" href="mailto:tommi.otsavaara@hardwire.fi?subject=Project%20inquiry%20%2F%20Projektikysely">tommi.otsavaara@hardwire.fi</a></p>
+      </div>
+      <div>
+        <p class="contact-name">Tommi Otsavaara, Hardwire Oy</p>
+        <a class="contact-mail" href="mailto:tommi.otsavaara@hardwire.fi?subject=Project%20inquiry%20%2F%20Projektikysely">tommi.otsavaara@hardwire.fi</a>
         <address class="facts">
-          Vantaa, Finland
+          <span class="en">Vantaa, Finland</span><span class="fi">Vantaa</span><br>
+          <span class="en">Business ID</span><span class="fi">Y-tunnus</span> 3305277-1
         </address>
       </div>
     </div>
+    <footer class="site">
+      <div class="wrap">
+        <span>© <span id="year">2026</span> Hardwire Oy</span>
+        <a href="#top"><span class="en">Back to top</span><span class="fi">Takaisin ylös</span> ↑</a>
+      </div>
+    </footer>
   </section>
 
 </main>
-
-<footer class="site">
-  <div class="wrap">© <span id="year">2026</span> Hardwire Oy</div>
-</footer>
 
 <script>
 (function () {
@@ -250,6 +391,7 @@
     document.title = text[l].title;
     var meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute("content", text[l].desc);
+    document.querySelectorAll("img[data-alt-" + l + "]").forEach(function (i) { i.alt = i.getAttribute("data-alt-" + l); });
     buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === l)); });
     if (save) { try { localStorage.setItem("lang", l); } catch (e) {} }
   }
